@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Портфолио — Видеомонтаж</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0e0e0e;
+    --fg: #f0ece4;
+    --muted: #6b6560;
+    --accent: #c8b89a;
+    --border: rgba(200,184,154,0.15);
+    --card-bg: #161614;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 5vw;
+    border-bottom: 1px solid var(--border);
+    background: rgba(14,14,14,0.85);
+    backdrop-filter: blur(12px);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  .nav-right { display: flex; align-items: center; gap: 2.5rem; }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--fg); }
+
+  .lang-switcher {
+    display: flex;
+    border: 1px solid var(--border);
+  }
+
+  .lang-btn {
+    background: none;
+    border: none;
+    border-right: 1px solid var(--border);
+    padding: 0.35rem 0.7rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: color 0.2s, background 0.2s;
+  }
+  .lang-btn:last-child { border-right: none; }
+  .lang-btn:hover { color: var(--fg); }
+  .lang-btn.active { color: var(--accent); background: rgba(200,184,154,0.06); }
+
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 5vw 8vh;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 70% 40%, rgba(200,184,154,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s ease forwards;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 9vw, 8rem);
+    font-weight: 300;
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    color: var(--fg);
+    opacity: 0;
+    animation: fadeUp 0.9s 0.35s ease forwards;
+  }
+
+  .hero-title em { font-style: italic; color: var(--accent); }
+
+  .hero-sub {
+    margin-top: 2rem;
+    max-width: 380px;
+    font-size: 0.92rem;
+    color: var(--muted);
+    opacity: 0;
+    animation: fadeUp 0.9s 0.5s ease forwards;
+  }
+
+  .hero-cta {
+    margin-top: 3rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fg);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    padding: 0.85rem 2rem;
+    transition: border-color 0.3s, color 0.3s;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.65s ease forwards;
+    width: fit-content;
+  }
+  .hero-cta:hover { border-color: var(--accent); color: var(--accent); }
+  .hero-cta svg { transition: transform 0.3s; }
+  .hero-cta:hover svg { transform: translateX(4px); }
+
+  section { padding: 8rem 5vw; }
+
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.4;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .about-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+
+  .about-text { color: var(--muted); font-size: 0.95rem; line-height: 1.9; }
+
+  .skills-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    list-style: none;
+  }
+
+  .skills-list li {
+    font-size: 0.82rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .skills-list li::before {
+    content: '';
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.7;
+    flex-shrink: 0;
+  }
+
+  .works-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .work-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+    cursor: pointer;
+  }
+  .work-card:hover { border-color: rgba(200,184,154,0.4); transform: translateY(-4px); }
+
+  .work-thumb {
+    aspect-ratio: 16/9;
+    background: #1a1916;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .work-thumb-gradient { position: absolute; inset: 0; }
+
+  .play-btn {
+    width: 52px; height: 52px;
+    border: 1px solid rgba(200,184,154,0.5);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    transition: background 0.3s, border-color 0.3s;
+  }
+  .work-card:hover .play-btn { background: rgba(200,184,154,0.12); border-color: var(--accent); }
+  .play-btn svg { margin-left: 3px; }
+
+  .work-info { padding: 1.5rem; }
+
+  .work-category {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  .work-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+    color: var(--fg);
+  }
+
+  .work-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.7; }
+
+  .work-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.2rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .work-link:hover { color: var(--accent); }
+
+  .contact-inner { max-width: 560px; }
+
+  .contact-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .contact-sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 3rem; }
+
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 1.5rem;
+    border: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--fg);
+    font-size: 0.88rem;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .contact-link:hover { border-color: rgba(200,184,154,0.4); background: rgba(200,184,154,0.04); }
+  .contact-link span { color: var(--muted); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  footer {
+    padding: 2.5rem 5vw;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .divider { height: 1px; background: var(--border); margin: 0 5vw; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 720px) {
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .nav-links { display: none; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Ваше Имя</a>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#about" data-i18n="nav_about"></a></li>
+      <li><a href="#work" data-i18n="nav_work"></a></li>
+      <li><a href="#contact" data-i18n="nav_contact"></a></li>
+    </ul>
+    <div class="lang-switcher">
+      <button class="lang-btn active" onclick="setLang('ru')">RU</button>
+      <button class="lang-btn" onclick="setLang('cs')">CS</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <p class="hero-label" data-i18n="hero_label"></p>
+  <h1 class="hero-title" data-i18n="hero_title"></h1>
+  <p class="hero-sub" data-i18n="hero_sub"></p>
+  <a href="#work" class="hero-cta">
+    <span data-i18n="hero_cta"></span>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </a>
+</section>
+
+<section id="about">
+  <div class="section-label" data-i18n="about_label"></div>
+  <div class="about-grid">
+    <div>
+      <h2 class="about-title fade-in" data-i18n="about_title"></h2>
+      <p class="about-text fade-in" style="transition-delay:0.1s" data-i18n="about_text"></p>
+    </div>
+    <div>
+      <ul class="skills-list fade-in" style="transition-delay:0.2s">
+        <li>Adobe Premiere Pro</li>
+        <li>DaVinci Resolve</li>
+        <li>After Effects</li>
+        <li data-i18n="skill_color"></li>
+        <li data-i18n="skill_audio"></li>
+        <li>Motion graphics</li>
+        <li data-i18n="skill_clips"></li>
+        <li data-i18n="skill_ads"></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="work">
+  <div class="section-label" data-i18n="work_label"></div>
+  <div class="works-grid">
+
+    <div class="work-card fade-in">
+      <div class="work-thumb">
+        <div class="work-thumb-gradient" style="background:linear-gradient(135deg,#1e1a15,#2a2218,#1a1512)"></div>
+        <div class="play-btn"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M6 4.5l8 4.5-8 4.5V4.5z" fill="#c8b89a"/></svg></div>
+      </div>
+      <div class="work-info">
+        <p class="work-category" data-i18n="w1_cat"></p>
+        <h3 class="work-title" data-i18n="w1_title"></h3>
+        <p class="work-desc" data-i18n="w1_desc"></p>
+        <a href="#" class="work-link"><span data-i18n="watch"></span><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6.5 3l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></a>
+      </div>
+    </div>
+
+    <div class="work-card fade-in" style="transition-delay:0.1s">
+      <div class="work-thumb">
+        <div class="work-thumb-gradient" style="background:linear-gradient(135deg,#121820,#1a2535,#0e1520)"></div>
+        <div class="play-btn"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M6 4.5l8 4.5-8 4.5V4.5z" fill="#c8b89a"/></svg></div>
+      </div>
+      <div class="work-info">
+        <p class="work-category" data-i18n="w2_cat"></p>
+        <h3 class="work-title" data-i18n="w2_title"></h3>
+        <p class="work-desc" data-i18n="w2_desc"></p>
+        <a href="#" class="work-link"><span data-i18n="watch"></span><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6.5 3l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></a>
+      </div>
+    </div>
+
+    <div class="work-card fade-in" style="transition-delay:0.2s">
+      <div class="work-thumb">
+        <div class="work-thumb-gradient" style="background:linear-gradient(135deg,#151a12,#1e2618,#111610)"></div>
+        <div class="play-btn"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M6 4.5l8 4.5-8 4.5V4.5z" fill="#c8b89a"/></svg></div>
+      </div>
+      <div class="work-info">
+        <p class="work-category" data-i18n="w3_cat"></p>
+        <h3 class="work-title" data-i18n="w3_title"></h3>
+        <p class="work-desc" data-i18n="w3_desc"></p>
+        <a href="#" class="work-link"><span data-i18n="watch"></span><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6.5 3l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></a>
+      </div>
+    </div>
+
+    <div class="work-card fade-in" style="transition-delay:0.3s">
+      <div class="work-thumb">
+        <div class="work-thumb-gradient" style="background:linear-gradient(135deg,#1a1218,#251525,#160f16)"></div>
+        <div class="play-btn"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M6 4.5l8 4.5-8 4.5V4.5z" fill="#c8b89a"/></svg></div>
+      </div>
+      <div class="work-info">
+        <p class="work-category" data-i18n="w4_cat"></p>
+        <h3 class="work-title" data-i18n="w4_title"></h3>
+        <p class="work-desc" data-i18n="w4_desc"></p>
+        <a href="#" class="work-link"><span data-i18n="watch"></span><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6.5 3l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="contact">
+  <div class="section-label" data-i18n="contact_label"></div>
+  <div class="contact-inner">
+    <h2 class="contact-title fade-in" data-i18n="contact_title"></h2>
+    <p class="contact-sub fade-in" style="transition-delay:0.1s" data-i18n="contact_sub"></p>
+    <div class="contact-links fade-in" style="transition-delay:0.2s">
+      <a href="mailto:your@email.com" class="contact-link">your@email.com<span>Email</span></a>
+      <a href="https://t.me/yourusername" class="contact-link" target="_blank">@yourusername<span>Telegram</span></a>
+      <a href="https://instagram.com/yourusername" class="contact-link" target="_blank">@yourusername<span>Instagram</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Ваше Имя</span>
+  <span data-i18n="footer_sub"></span>
+</footer>
+
+<script>
+const i18n = {
+  ru: {
+    nav_about: "Обо мне", nav_work: "Работы", nav_contact: "Контакты",
+    hero_label: "Видеомонтаж · Пост-продакшн",
+    hero_title: "Истории,<br>рассказанные<br>через <em>кадр</em>",
+    hero_sub: "Монтажёр с вниманием к деталям. Создаю видео, которые захватывают и остаются в памяти.",
+    hero_cta: "Смотреть работы",
+    about_label: "Обо мне",
+    about_title: "Превращаю<br>сырые кадры<br>в историю",
+    about_text: "Занимаюсь видеомонтажом и пост-продакшном. Работаю с разными жанрами — от рекламных роликов до документальных проектов и свадебных фильмов. Каждый проект — это диалог с клиентом и поиск уникального визуального языка.",
+    skill_color: "Цветокоррекция", skill_audio: "Звуковое сведение", skill_clips: "Монтаж клипов", skill_ads: "Рекламные ролики",
+    work_label: "Избранные работы", watch: "Смотреть",
+    w1_cat: "Свадьба · 2024", w1_title: "Анна и Михаил", w1_desc: "Трогательный фильм о самом важном дне. Цветокоррекция в тёплых тонах, кинематографичный монтаж.",
+    w2_cat: "Реклама · 2024", w2_title: "Бренд-ролик для кафе", w2_desc: "30-секундный рекламный ролик. Динамичный ритм, работа с текстурами и светом.",
+    w3_cat: "Документалистика · 2023", w3_title: "Люди и профессии", w3_desc: "Мини-документальный проект о мастерах своего дела. Интервью, закадровый голос, атмосферный монтаж.",
+    w4_cat: "Музыкальный клип · 2023", w4_title: "Indie-клип «Осень»", w4_desc: "Концептуальный клип для инди-группы. Ритмичный монтаж, работа с плёночной эстетикой.",
+    contact_label: "Контакты", contact_title: "Есть проект?<br>Давайте поговорим",
+    contact_sub: "Открыт к новым заказам и коллаборациям. Пишите — отвечу в течение дня.",
+    footer_sub: "Видеомонтаж · Пост-продакшн"
+  },
+  cs: {
+    nav_about: "O mně", nav_work: "Práce", nav_contact: "Kontakt",
+    hero_label: "Střih videa · Post-produkce",
+    hero_title: "Příběhy<br>vyprávěné<br>skrze <em>obraz</em>",
+    hero_sub: "Editor s důrazem na detail. Tvořím videa, která zaujmou a zůstanou v paměti.",
+    hero_cta: "Zobrazit práce",
+    about_label: "O mně",
+    about_title: "Proměňuji<br>surový materiál<br>v příběh",
+    about_text: "Věnuji se střihu videa a post-produkci. Pracuji s různými žánry — od reklamních spotů po dokumentární projekty a svatební filmy. Každý projekt je dialog s klientem a hledání jedinečného vizuálního jazyka.",
+    skill_color: "Korekce barev", skill_audio: "Zvukový mix", skill_clips: "Střih klipů", skill_ads: "Reklamní spoty",
+    work_label: "Vybrané práce", watch: "Přehrát",
+    w1_cat: "Svatba · 2024", w1_title: "Anna a Michal", w1_desc: "Dojemný film o nejdůležitějším dni. Barevná korekce v teplých tónech, filmový střih.",
+    w2_cat: "Reklama · 2024", w2_title: "Brandový spot pro kavárnu", w2_desc: "30sekundový reklamní spot. Dynamický rytmus, práce s texturami a světlem.",
+    w3_cat: "Dokument · 2023", w3_title: "Lidé a řemesla", w3_desc: "Mini-dokumentární projekt o mistrech svého oboru. Rozhovory, komentář, atmosférický střih.",
+    w4_cat: "Hudební klip · 2023", w4_title: "Indie klip «Podzim»", w4_desc: "Konceptuální klip pro indie kapelu. Rytmický střih, filmová estetika na 8mm pásku.",
+    contact_label: "Kontakt", contact_title: "Máte projekt?<br>Pojďme si promluvit",
+    contact_sub: "Jsem otevřen novým zakázkám a spoluprácím. Napište mi — odpovím během dne.",
+    footer_sub: "Střih videa · Post-produkce"
+  },
+  en: {
+    nav_about: "About", nav_work: "Work", nav_contact: "Contact",
+    hero_label: "Video editing · Post-production",
+    hero_title: "Stories<br>told through<br>the <em>frame</em>",
+    hero_sub: "Editor with an eye for detail. I create videos that captivate and stay with you.",
+    hero_cta: "View my work",
+    about_label: "About me",
+    about_title: "Turning<br>raw footage<br>into story",
+    about_text: "I work in video editing and post-production across a range of genres — from commercials to documentary projects and wedding films. Every project is a dialogue with the client and a search for a unique visual language.",
+    skill_color: "Color grading", skill_audio: "Audio mixing", skill_clips: "Music video editing", skill_ads: "Commercial spots",
+    work_label: "Selected works", watch: "Watch",
+    w1_cat: "Wedding · 2024", w1_title: "Anna & Mikhail", w1_desc: "A heartfelt film about the most important day. Warm color grading, cinematic editing.",
+    w2_cat: "Commercial · 2024", w2_title: "Brand spot for a café", w2_desc: "A 30-second commercial spot. Dynamic rhythm, working with textures and light.",
+    w3_cat: "Documentary · 2023", w3_title: "People & Crafts", w3_desc: "A mini-documentary about masters of their trade. Interviews, voiceover, atmospheric editing.",
+    w4_cat: "Music video · 2023", w4_title: "Indie clip «Autumn»", w4_desc: "A conceptual clip for an indie band. Rhythmic editing, film grain aesthetic.",
+    contact_label: "Contact", contact_title: "Have a project?<br>Let's talk",
+    contact_sub: "Open to new commissions and collaborations. Write to me — I'll reply within the day.",
+    footer_sub: "Video editing · Post-production"
+  }
+};
+
+function setLang(lang) {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.textContent.toLowerCase() === lang);
+  });
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const val = i18n[lang][el.getAttribute('data-i18n')];
+    if (val !== undefined) el.innerHTML = val;
+  });
+}
+
+setLang('ru');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
